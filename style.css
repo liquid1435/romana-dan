@@ -221,18 +221,11 @@ header,footer{padding-block:6px}
 .steps p{padding:.52em 0}
 .demo .eyebrow{margin-bottom:.8em}
 }
-.search-demo .numbers{gap:clamp(3px,.42vw,8px);margin:1.05em 0}
-.search-demo .numbers span{font-size:clamp(.94rem,1.4vw,1.5rem);font-variant-numeric:tabular-nums}
-.search-demo .numbers .excluded{background:none;text-decoration:line-through;color:#73736e;border-style:dashed}
-.search-demo .stepbar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:1.2em;font-size:.86em;font-weight:800}
-.search-demo .primary{min-height:44px;padding:0 1em;font-size:clamp(.9rem,1.15vw,1.24rem)}
-.search-demo p{min-height:4.5em}
+.glass-drawing{width:100%;height:clamp(90px,15vh,165px);display:block;margin:.6em auto}
 @media(max-width:520px){
 [data-p="6"] .steps p{padding-block:.38em}
 [data-p="6"] .steps{margin-top:.6em}
-.search-demo .numbers{margin:.7em 0}
-.search-demo .eyebrow{margin-bottom:.6em}
-.search-demo h3{font-size:1.27em}
-.search-demo .stepbar{margin-top:.7em}
-.search-demo p{min-height:0}
+.glass-example h3{font-size:1.2em}
+.glass-example .eyebrow{margin-bottom:.6em}
+.glass-drawing{height:80px;margin:.45em auto}
 }

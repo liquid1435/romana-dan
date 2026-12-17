@@ -12,7 +12,7 @@ const pages=[
 ['Viața mea școlară','Rolul limbii române în comunicarea școlară',20,'Dacă spun doar „nu înțeleg”, colegul meu trebuie să ghicească unde m-am blocat. Dacă întreb „de ce pornește contorul de la zero?”, el îmi poate răspunde imediat. Pentru mine, o întrebare precisă e uneori primul pas spre rezolvare.'],
 ['Harta disciplinelor','Harta celor patru discipline',15,'Am ales matematica, informatica, fizica și biologia. Încercați să anticipați ce fel de text aș avea de citit sau de scris la fiecare dintre aceste ore.','Selectează pe rând imaginile. Sub fiecare disciplină se ascunde o întrebare.'],
 ['Harta disciplinelor','Cum folosesc limba română la fiecare disciplină?',20,'O demonstrație trebuie să poată fi urmărită pas cu pas. La informatică, descriu algoritmul înainte să îl programez. La fizică explic relația dintre două mărimi, iar la biologie descriu un proces în ordinea în care se desfășoară.'],
-['Harta disciplinelor','Situații concrete din activitatea școlară',25,'La informatică trebuie să găsesc numărul 23 într-un șir ordonat crescător. Cuvântul „ordonat” îmi spune că pot folosi căutarea binară. Compar 23 cu numărul din mijloc și explic de ce pot elimina o parte din șir. După trei comparații găsesc numărul pe poziția a cincea.','Întreabă colegii în ce parte ar continua căutarea după fiecare comparație. Apasă de două ori pe „Pasul următor”, apoi pe „Reia căutarea” pentru a reveni la început.'],
+['Harta disciplinelor','Situații concrete din activitatea școlară',25,'Ați observat că un pahar cu apă rece se udă și pe dinafară? Picăturile vin din aer. Când vaporii de apă ating sticla rece, se transformă în picături. La fizică, numim acest fenomen condensare. Așa pot explica un termen științific prin ceva ce vedem acasă.','Întreabă colegii de unde cred că vine apa de pe exteriorul paharului.'],
 ['12 termeni · 4 discipline','Dicționarul meu interdisciplinar',45,'Am ales trei termeni din fiecare domeniu. Din ipoteză pornesc atunci când construiesc o demonstrație. Într-un algoritm de numărare, contorul este o variabilă. În autobuz, simt efectul inerției când șoferul frânează. Iar dacă observ că tulpina unei plante se orientează spre lumină, pot identifica un tip de tropism. Un exemplu mă ajută să păstrez în minte sensul fiecărui termen.','Deschide cele patru file și alege câte un exemplu din fiecare.'],
 ['Dicționar interdisciplinar','Un cuvânt, mai multe sensuri',25,'Dacă spun „am găsit rădăcina”, la ce vă gândiți? Pot să fi rezolvat o ecuație, să fi analizat un cuvânt sau să fi examinat o plantă. Contextul este cel care ne ajută să alegem sensul potrivit. Același lucru se întâmplă cu „arbore” și „câmp”.','Treci prin toate cele trei cuvinte. Cere un exemplu înainte de a arăta sensurile.'],
 ['Detectivul limbajului','Laboratorul greșelilor',25,'Imaginați-vă că recitim proiectul înainte de a-l preda. În prima propoziție, ce am putea elimina? În a doua, cine a înțeles cerința? Iar în ultima, cum am descrie mai firesc o aplicație care funcționează bine?','„Majoritatea elevilor a înțeles cerința” ilustrează acordul gramatical la singular. „Majoritatea elevilor au înțeles cerința” ilustrează acordul după înțeles, la plural. În exemplul de pe ecran, subiectul „elevii” cere clar pluralul.'],
@@ -41,28 +41,30 @@ const quizzes=[
 [['Ecuație, vector, ipoteză',subjects,0,'Enunțul unei probleme poate conține o ecuație sau un vector, iar o demonstrație pornește de la o ipoteză.'],['Algoritm, variabilă, recursivitate',subjects,1,'Acești termeni descriu cum organizăm și executăm un program.'],['Inerție, accelerație, impuls',subjects,2,'Toți cei trei termeni apar în studiul mișcării corpurilor.']],
 [['„Am urcat sus pe munte.”',['Am urcat sus, pe munte.','Am urcat pe munte.'],1,'Pleonasm. Verbul „a urca” exprimă deja direcția.'],['„Programul execută o serie de instrucțiuni care este necesare.”',['Programul execută o serie de instrucțiuni care sunt necesare.','Programul execută o serie de instrucțiuni care sunt necesară.'],0,'Dezacord gramatical. Ne referim la „instrucțiuni”, deci folosim pluralul „sunt necesare”.'],['„Forța și accelerația este mărimi fizice.”',['Forța și accelerația este o mărime fizică.','Forța și accelerația sunt mărimi fizice.'],1,'Dezacord gramatical. Subiectul multiplu „forța și accelerația” cere verbul la plural.']]
 ];
-const state={2:0,4:0,6:0,7:0,8:0,9:0};
+const state={2:0,4:0,7:0,8:0,9:0};
 const games=[0,1].map(()=>({round:0,answers:[]}));
 let page=0;
 const tabs=labels=>'<div class="tabs">'+labels.map((label,i)=>`<button data-choice="${i}" aria-pressed="${i===state[page]}">${label}</button>`).join('')+'</div>';
 const heading=(title=pages[page][1])=>`<div class="eyebrow">${pages[page][0]}</div><h1>${title}</h1>`;
 const list=items=>'<ul>'+items.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
 const byline='<p class="by">de <b>Dan</b></p>';
-function binarySearchDemo(step){
- const values=[4,9,15,18,23,31,42];
- const [left,right,explanation]=[
-  [0,6,'Șirul este ordonat crescător. Cum 23 este mai mare decât 18, caut în dreapta.'],
-  [4,6,'Dintre valorile rămase, 31 este la mijloc. Cum 23 este mai mic decât 31, caut în stânga.'],
-  [4,4,'Am găsit 23 pe poziția a cincea, după trei comparații.']
- ][step];
- const middle=Math.floor((left+right)/2);
- return `<div class="demo search-demo">
- <div class="eyebrow">La informatică</div>
- <h3>Cum găsesc 23 prin căutare binară?</h3>
- <div class="numbers">${values.map((n,i)=>`<span class="${i===middle?'yes':i<left||i>right?'excluded':''}">${n}</span>`).join('')}</div>
- <p>${explanation}</p>
- <div class="stepbar"><span>Pasul ${step+1} din 3</span><button class="primary" data-choice="${(step+1)%3}">${step===2?'Reia căutarea':'Pasul următor'}</button></div></div>`;
-}
+const glassExample=`<div class="demo glass-example">
+ <div class="eyebrow">La fizică</div>
+ <h3>De unde vin picăturile de pe exteriorul unui pahar rece?</h3>
+ <svg class="glass-drawing" viewBox="0 0 260 120" role="img" aria-label="Pahar rece cu gheață și picături pe exterior">
+  <ellipse cx="130" cy="110" rx="69" ry="5" fill="#1635d5" opacity=".12" stroke="none"/>
+  <path d="M84 12H176L166 107Q130 114 94 107Z" fill="#fff" stroke-width="3"/>
+  <path d="M91 47Q108 42 130 47T169 47L163 103Q130 109 97 103Z" fill="#adcaff" stroke="none"/>
+  <g fill="#e8f2ff" stroke="#1635d5" stroke-width="2">
+   <rect x="100" y="31" width="29" height="29" rx="6" transform="rotate(-16 114 45)"/>
+   <rect x="132" y="38" width="27" height="27" rx="6" transform="rotate(19 145 51)"/>
+   <path d="M91 47Q108 42 130 47T169 47" fill="none"/>
+  </g>
+  <g fill="#1635d5" stroke="none"><defs><path id="bead" d="M0 -9Q-13 7 0 8Q13 7 0 -9"/></defs><use href="#bead" x="91" y="68"/><use href="#bead" x="174" y="45"/><use href="#bead" transform="translate(170 84) scale(.76)"/><use href="#bead" transform="translate(102 87) scale(.62)"/><use href="#bead" transform="translate(160 69) scale(.54)"/></g>
+  <path d="M60 56l-15 -7m14 21H41m21 12-12 8m147-55 15-8m-14 20h18m-21 12 13 8" stroke="#f34c1a" stroke-width="3.4"/>
+ </svg>
+ <p>Vaporii de apă din aer se răcesc la contactul cu paharul și se transformă în picături. Acest fenomen se numește <strong>condensare</strong>.</p>
+</div>`;
 function content(){
  const s=state[page];
  switch(page){
@@ -72,7 +74,7 @@ function content(){
  case 3:return `<div>${heading()}${list(['Limba română este legătura dintre elevi, profesori și informațiile studiate.','Ne ajută să punem întrebări, să lucrăm în echipă și să ne susținem opiniile.','Consider că o exprimare corectă ne ajută să fim mai încrezători și mai ușor de înțeles.'])}</div><div class="callout">${art(1)}<blockquote>„De ce pornește contorul de la zero?”</blockquote></div>`;
  case 4:return `${heading()}<div class="subjects">${subjects.map((t,i)=>`<button data-choice="${i}" aria-pressed="${s===i}">${art(i)}<span>${t}</span></button>`).join('')}</div><div class="prompt" aria-live="polite">${['Ce presupun adevărat când încep o demonstrație?','Cum explic un algoritm fără să arăt codul?','De ce tind să mă deplasez înainte când frânează autobuzul?','Cum răspunde o plantă la lumină?'][s]}</div>`;
  case 5:return `${heading()}<div class="usage">${['Interpretez enunțurile și explic pașii de rezolvare.','Analizez problemele și descriu algoritmii.','Explic fenomene și formulez concluzii.','Descriu organisme, structuri și procese biologice.'].map((t,i)=>`<div>${art(i)}<div><h3>${subjects[i]}</h3><p>${t}</p></div></div>`).join('')}</div>`;
- case 6:return `<div>${heading()}<div class="steps">${[['Citesc','enunțuri de probleme și texte științifice.'],['Scriu','rezolvări, comentarii în cod și observații.'],['Explic','funcționarea unui algoritm sau un fenomen fizic.'],['Argumentez','alegerea unei metode de rezolvare și concluziile unui experiment.']].map(([verb,txt])=>`<p><strong>${verb}</strong> ${txt}</p>`).join('')}</div></div>${binarySearchDemo(s)}`;
+ case 6:return `<div>${heading()}<div class="steps">${[['Citesc','enunțuri de probleme și texte științifice.'],['Scriu','rezolvări, comentarii în cod și observații.'],['Explic','funcționarea unui algoritm sau un fenomen fizic.'],['Argumentez','alegerea unei metode de rezolvare și concluziile unui experiment.']].map(([verb,txt])=>`<p><strong>${verb}</strong> ${txt}</p>`).join('')}</div></div>${glassExample}`;
  case 7:return `${heading()}${tabs(subjects)}<div class="dictionary">${art(s)}<div>${dict[s].map(([term,def,ex])=>`<section><h3>${term}</h3><div><p>${def}</p><p class="sample">„${ex}”</p></div></section>`).join('')}</div></div>`;
  case 8:return `${heading()}${tabs(['Rădăcină','Arbore','Câmp'])}<div class="meanings">${senses[s].map(([sub,def,ex])=>`<section><h3>${sub}</h3><p>${def}</p><p class="sample">„${ex}”</p></section>`).join('')}</div>`;
  case 9:return `${heading()}<div class="corrections">${mistakes.map(([a,b,c,d])=>`<section><div>${a}<del>${b}</del>${d}</div>${s?`<div>${a}<ins>${c}</ins>${d}</div>`:''}</section>`).join('')}</div><button data-choice="${1-s}" class="primary">${s?'Ascunde corecturile':'Arată corecturile'}</button>`;
@@ -151,4 +153,3 @@ slide.addEventListener('touchstart',e=>{touch=e.touches.length===1?e.touches[0]:
 slide.addEventListener('touchend',e=>{if(!touch)return;const x=touch.clientX-e.changedTouches[0].clientX,y=touch.clientY-e.changedTouches[0].clientY;if(Math.abs(x)>Math.max(60,Math.abs(y)*1.7))go(page+Math.sign(x));touch=null},{passive:true});
 
 render();
-
