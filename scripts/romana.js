@@ -4,7 +4,7 @@ const icon=id=>'<svg aria-hidden="true"><use href="#'+id+'"/></svg>';
 const two=n=>String(n).padStart(2,'0');
 const subjects=['Matematică','Informatică','Fizică','Biologie'];
 const art=i=>'<div aria-hidden="true" class="art a'+i+'"></div>';
-const cover='<div class="cover" role="img" aria-label="Colaj cu un filosof care citește, purtând căști albastre"></div>';
+const cover='<div class="cover" role="img" aria-label="Un compas, un calculator, un pendul și o plantă pentru cele patru discipline"></div>';
 const pages=[
 ['Copertă','Româna dincolo de ora de română',10,'Sunt Dan. Vă propun să căutăm limba română în patru locuri în care, la prima vedere, ne așteptăm să găsim formule, experimente sau linii de cod.'],
 ['Viața mea școlară','Limba română: cheia învățării',20,'Ce facem prima dată când primim o problemă? Înainte de orice calcul, citim. Când reformulez cerința în cuvintele mele, îmi dau seama ce cunosc, ce trebuie să aflu și cum aș putea ajunge la răspuns. Așa îmi este mai ușor să rețin și metoda.'],

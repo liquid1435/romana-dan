@@ -48,7 +48,7 @@ strong,i,a,.plain{color:var(--blue)}
 .primary svg{width:1.08em}
 [data-p="0"] article{padding:1.5vh 7vw;grid-template-columns:1fr auto;gap:1vw}
 .cover,.art{aspect-ratio:1;mix-blend-mode:multiply}
-.cover{background:url(carte.webp) center/contain no-repeat;width:min(43vw,69vh);animation:tilt .7s ease-out both}
+.cover{background:url(materii.webp) center/contain no-repeat;width:min(43vw,69vh);animation:tilt .7s ease-out both}
 @keyframes tilt{from{opacity:0;transform:scale(.97) rotate(2deg)}to{opacity:1;transform:none}}
 [data-p="0"] h1{font-size:min(7.9vw,12.6vh);line-height:.99;letter-spacing:-.077em;text-wrap:nowrap}
 [data-p="0"] h1 i{font:italic 1em/.93 Georgia,'Times New Roman',serif;letter-spacing:-.071em}
